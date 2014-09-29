@@ -6,4 +6,3 @@ Selenium is an open source tool for automating user interaction with various bro
 
 * Performance data collection with browsermob-proxy:
 Per test-thread we have the ability to capture Network Traffic using browser-mob proxy into har files and view them on online har viewer like: http://ericduran.github.io/chromeHAR/
-![Performance data analysis](file://C:/Users/John/Desktop/Performance.png)
