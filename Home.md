@@ -4,5 +4,5 @@ Selenium is an open source tool for automating user interaction with various bro
 
 ## Description of tools and patterns used for core API
 
-* Performance data collection with browsermob-proxy:
-Per test-thread we have the ability to capture Network Traffic using browser-mob proxy into har files and view them on online har viewer like: http://ericduran.github.io/chromeHAR/
+* Performance data collection with browsermob-proxy:<br>
+Per test we have the ability to capture Network Traffic using browser-mob proxy into har files and view them on online har viewer like: http://ericduran.github.io/chromeHAR/
