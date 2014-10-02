@@ -1,8 +1,8 @@
-# Welcome to the Seletest wiki!
+# _**Welcome to the Seletest wiki!**_
 
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid 2. 
 
-## Configuration of a development environment
+## **Configuration of a development environment**
 
 In order to create your test infastructure in your environment you must follow some steps.
 
@@ -15,4 +15,9 @@ Go to Help --> Install New Software --> Press "Add"
 
 In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.
 
-![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png) 
+![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)<br><br>
+
+* For maven you need to point to the settings.xml from IDE navigating to Window --> Preferences --> Maven --> User Settings. There you can browse to the settings.xml file.<br>
+![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)<br>
+
+_**Now you are one step from running the demo test....!!!**_
