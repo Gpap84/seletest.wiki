@@ -2,7 +2,17 @@
 
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid 2. 
 
-## Description of tools and patterns used for core API
+## Configuration of a development environment
 
-* Performance data collection with browsermob-proxy:<br>
-Per test we have the ability to capture Network Traffic using browser-mob proxy into har files and view them on online har viewer like: http://ericduran.github.io/chromeHAR/
+In order to create your test infastructure in your environment you must follow some steps.
+
+* Download apache maven as project management tool ([Maven download page](http://maven.apache.org/download.cgi))
+For changing the local maven repo (folder where all the dependencies are going to be stored) locate settings.xml under ApacheMavenDownload\apache-maven-version\conf\settings.xml and change localRepository.../localRepository with the local path that you want to download all the jar libraries.<br>
+* Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also.<br>
+* For TestNG to run from your IDE you need to download the testng plugin and install ot to STS as described here.<br>
+Go to Help --> Install New Software --> Press "Add"
+![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)<br>
+
+In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.
+
+![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png) 
