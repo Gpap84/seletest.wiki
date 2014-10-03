@@ -1,5 +1,8 @@
 # _**Welcome to the Seletest wiki!**_
 
+![](https://cloud.githubusercontent.com/assets/3785668/4505683/f1dc0bfc-4af8-11e4-9339-feaae7e43934.png)
+
+
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid 2. 
 
 ## **Configuration of a development environment**
