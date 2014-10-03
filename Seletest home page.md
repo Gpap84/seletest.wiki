@@ -43,9 +43,14 @@ Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and pres
 * In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
 ![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)<br><br>
 
-Now you need to add repository for downloading Seletest and the dependency as shown below:<br>
+## pom.xml configuration 
 
-![Nexus Repo](https://cloud.githubusercontent.com/assets/3785668/4511597/aeb2b1b2-4b36-11e4-9576-f1f46f24c3a8.png)<br>Add the dependency:<br>
+* Add repository for downloading Seletest:<br>
+
+![Nexus Repo](https://cloud.githubusercontent.com/assets/3785668/4511597/aeb2b1b2-4b36-11e4-9576-f1f46f24c3a8.png)<br><br>
 ![seletest](https://cloud.githubusercontent.com/assets/3785668/4511997/2d0a4396-4b3b-11e4-9690-4ecc663a963a.png)
 
+* Slf4j and logback-classic in order to print logs to console:
+
+![](https://cloud.githubusercontent.com/assets/3785668/4512523/828326de-4b41-11e4-97e8-defbc0366401.png)
 
