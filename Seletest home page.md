@@ -20,4 +20,12 @@ In order to see the output of ReportNG library (Results of tests) you must confi
 * For maven you need to point to the settings.xml from IDE navigating to Window --> Preferences --> Maven --> User Settings. There you can browse to the settings.xml file.<br>
 ![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)<br>
 
+* Download [Java JDK version 1.7](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) if not already installed.<br>
+In order to compile your project in IDE you need also to configure IDE to use the version of JDK you installed.<br>
+
+![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)<br>
+
+Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and press "Add...". There browse to the JRE home of your downloaded JDK.<br>
+
+
 _**Now you are one step from running the demo test....!!!**_
