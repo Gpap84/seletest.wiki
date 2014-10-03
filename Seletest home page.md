@@ -3,7 +3,7 @@
 ![](https://cloud.githubusercontent.com/assets/3785668/4505683/f1dc0bfc-4af8-11e4-9339-feaae7e43934.png)
 
 
-Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid 2. 
+Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid server. 
 
 ## **Configuration of a development environment**
 
@@ -14,9 +14,10 @@ For changing the local maven repo (folder where all the dependencies are going t
 * Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also.<br>
 * For TestNG to run from your IDE you need to download the testng plugin and install ot to STS as described here.<br>
 Go to Help --> Install New Software --> Press "Add..."
+<br>
 ![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)<br>
 
-In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.
+In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.<br>
 
 ![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)<br><br>
 
