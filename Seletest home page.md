@@ -49,8 +49,8 @@ a] pom.xml setup:
 
 * Repository and artifact for downloading Seletest jar:<br>
 
-![Nexus Repo](https://cloud.githubusercontent.com/assets/3785668/4511597/aeb2b1b2-4b36-11e4-9576-f1f46f24c3a8.png)<br><br>
-![seletest](https://cloud.githubusercontent.com/assets/3785668/4511997/2d0a4396-4b3b-11e4-9690-4ecc663a963a.png)
+![repo](https://cloud.githubusercontent.com/assets/3785668/4512733/cb9308ba-4b43-11e4-8101-905376c28c6e.png)<br><br>
+![seletest](https://cloud.githubusercontent.com/assets/3785668/4512750/02aa9048-4b44-11e4-9444-98ba48f35769.png)
 
 * Slf4j and logback-classic in order to print logs to console:
 
