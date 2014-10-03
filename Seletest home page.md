@@ -11,7 +11,7 @@ In order to create your test infastructure in your environment you must follow s
 
 * Download apache maven as project management tool ([Maven download page](http://maven.apache.org/download.cgi))
 For changing the local maven repo (folder where all the dependencies are going to be stored) locate settings.xml under ApacheMavenDownload\apache-maven-version\conf\settings.xml and change localRepository.../localRepository with the local path that you want to download all the jar libraries.<br>
-* Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also.<br>
+* Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also [https://spring.io/tools/sts/all](STS download site)<br>
 * For TestNG to run from your IDE you need to download the testng plugin and install ot to STS as described here.<br>
 Go to Help --> Install New Software --> Press "Add..."
 <br>
@@ -36,5 +36,14 @@ Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and pres
 
 ### Create a simple spring project from STS tool
 
-In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
-![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)
+* Register IDE with project lombok:<br>
+
+  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jat and in the new window install STS.exe tool to lombok.
+
+* In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
+![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)<br><br>
+
+
+
+
+
