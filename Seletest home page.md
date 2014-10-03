@@ -10,7 +10,7 @@ In order to create your test infastructure in your environment you must follow s
 For changing the local maven repo (folder where all the dependencies are going to be stored) locate settings.xml under ApacheMavenDownload\apache-maven-version\conf\settings.xml and change localRepository.../localRepository with the local path that you want to download all the jar libraries.<br>
 * Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also.<br>
 * For TestNG to run from your IDE you need to download the testng plugin and install ot to STS as described here.<br>
-Go to Help --> Install New Software --> Press "Add"
+Go to Help --> Install New Software --> Press "Add..."
 ![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)<br>
 
 In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.
@@ -23,9 +23,14 @@ In order to see the output of ReportNG library (Results of tests) you must confi
 * Download [Java JDK version 1.7](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) if not already installed.<br>
 In order to compile your project in IDE you need also to configure IDE to use the version of JDK you installed.<br>
 
-![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)<br>
 
 Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and press "Add...". There browse to the JRE home of your downloaded JDK.<br>
 
 
-_**Now you are one step from running the demo test....!!!**_
+![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)<br>
+
+
+### Create a simple spring project from STS tool
+
+In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
+![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)
