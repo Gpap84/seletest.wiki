@@ -38,7 +38,7 @@ Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and pres
 
 * Register IDE with project lombok:<br>
 
-  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jat and in the new window install STS.exe tool to lombok.
+  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jat and in the new window install STS.exe tool to lombok.![Lombok](https://cloud.githubusercontent.com/assets/3785668/4511570/58613f18-4b36-11e4-9e00-204a60bc4aab.png)
 
 * In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
 ![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)<br><br>
