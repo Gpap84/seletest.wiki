@@ -79,9 +79,20 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 ![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)
 
-* With tests run on selenium Grid we must specify DesiredCapabilities for type of browser. 
+* **parameter name="browserType" value=""**: Is the browser type for tests run against selenium grid which can take values:<br>
+**"chrome","firefox","ie","phantomJs"**
 
-**parameter name="browserType" value=""**: Is the browser type for tests run against selenium grid which can take values:
-"chrome","firefox","ie","phantomJs".
+* **parameter name="APILogs" value=""**: Is the parameter that defines if we want to have extra logs in our reports for Page Objects-Page Facades execution
 
+* **parameter name="JVMLogs" value=""**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
+
+### Listeners section
+
+If we run testNG xml from IDE and not from a project management tool such as Maven (we will see later how to run tests with maven) we must define also listener classes:
+
+**listener class-name="org.uncommons.reportng.HTMLReporter"**: Custom HTML reports with logs of the tests
+**listener class-name="com.automation.seletest.core.listeners.TestListener"**: Class contains function for controling test execution (Before-After execution of Test or Configuration methods)
+**listener class-name="com.automation.seletest.core.listeners.AnnotationTransformer"**: We use this listener to read data from properties or csv files and store them to Map that drives the test input. Also we have custom RetryAnalyzer that retries test execution under conditions.
+
+**Of course you can play around and build your own listener but remember to add it to the xml before run to take effect.....**
 
