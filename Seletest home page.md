@@ -63,4 +63,18 @@ Under src/test/resources we need to create a basic structure for storing configu
 
 In demoTest.properties we can store all the variables we want to driver our tests (We can use csv instead if we want)<br>
 
+## TestNG xml configuration
+
+The folder XMLSuites contains the xml files with all the tests we want to run. So now we will present the parameters and their purpose:<br>
+
+![suitexml](https://cloud.githubusercontent.com/assets/3785668/4515043/e58321aa-4ba3-11e4-9ef1-1cd19d148b9e.png)<br><br><br>
+
+* **parameter name="hostURL" value=""**: Is the target host url of the web app under test. It can be defined on \<suite\> tag level - \<test\> tag level or even \<class\> tag level.
+
+* **parameter name="gridHost" value=""**: Is the Url of the selenium grid server if we want to run against one grid server.
+
+* **parameter name="gridPort" value=""**: Is the port of selenium grid server.
+
+* **parameter name="profileDriver" value=""**: Is the custom profile that defines the type of Driver to use. Here we have possible values in the table below:
+
 
