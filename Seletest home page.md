@@ -77,4 +77,11 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 * **parameter name="profileDriver" value=""**: Is the custom profile that defines the type of Driver to use. Here we have possible values in the table below:
 
+![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)
+
+* With tests run on selenium Grid we must specify DesiredCapabilities for type of browser. 
+
+**parameter name="browserType" value=""**: Is the browser type for tests run against selenium grid which can take values:
+"chrome","firefox","ie","phantomJs".
+
 
