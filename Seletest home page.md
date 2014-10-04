@@ -90,9 +90,9 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 If we run testNG xml from IDE and not from a project management tool such as Maven (we will see later how to run tests with maven) we must define also listener classes:
 
-**listener class-name="org.uncommons.reportng.HTMLReporter"**: Custom HTML reports with logs of the tests
-**listener class-name="com.automation.seletest.core.listeners.TestListener"**: Class contains function for controling test execution (Before-After execution of Test or Configuration methods)
-**listener class-name="com.automation.seletest.core.listeners.AnnotationTransformer"**: We use this listener to read data from properties or csv files and store them to Map that drives the test input. Also we have custom RetryAnalyzer that retries test execution under conditions.
+**listener class-name="org.uncommons.reportng.HTMLReporter"**: Custom HTML reports with logs of the tests<br>
+**listener class-name="com.automation.seletest.core.listeners.TestListener"**: Class contains function for controling test execution (Before-After execution of Test or Configuration methods)<br>
+**listener class-name="com.automation.seletest.core.listeners.AnnotationTransformer"**: We use this listener to read data from properties or csv files and store them to Map that drives the test input. Also we have custom RetryAnalyzer that retries test execution under conditions.<br>
 
 **Of course you can play around and build your own listener but remember to add it to the xml before run to take effect.....**
 
