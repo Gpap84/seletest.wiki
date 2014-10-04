@@ -2,7 +2,6 @@
 
 ![](https://cloud.githubusercontent.com/assets/3785668/4505683/f1dc0bfc-4af8-11e4-9339-feaae7e43934.png)
 
-
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid server. 
 
 ## **Configuration of a development environment**
@@ -60,4 +59,8 @@ a] pom.xml setup:
 b] Resources:
 
 Under src/test/resources we need to create a basic structure for storing configuration properties for test execution.<br>
-![](https://cloud.githubusercontent.com/assets/3785668/4512581/2b27ef04-4b42-11e4-8880-66c722bc00f7.png)
+![reources](https://cloud.githubusercontent.com/assets/3785668/4515030/bc7a334e-4ba2-11e4-9a37-92cc86272ca6.png)
+
+In demoTest.properties we can store all the variables we want to driver our tests (We can use csv instead if we want)<br>
+
+
