@@ -96,3 +96,11 @@ If we run testNG xml from IDE and not from a project management tool such as Mav
 
 **Of course you can play around and build your own listener but remember to add it to the xml before run to take effect.....**
 
+## Page Objects Design step by step
+
+In this section we will create abstract layer to test scripts to achieve maintanability. There are two specific patterns that will give us the ability to achieve this **Page Object Pattern** and for conclusion using **Page Facade Pattern** will create business logic to our project.
+
+1. Page Objects
+
+They are stored under src/main/java. This classes extends an Abstract class that can give us the ability to get all the interfaces available. 
+
