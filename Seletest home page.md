@@ -4,6 +4,13 @@
 
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid server. 
 
+
+Topics:
+1. [https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment](Configuration of a development environment)
+
+
+
+
 ## **Configuration of a development environment**
 
 In order to create your test infastructure in your environment you must follow some steps.
