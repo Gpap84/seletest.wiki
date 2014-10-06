@@ -215,18 +215,6 @@ Create a class under src/test/java named GitHubSearch with configuration as foll
 * Action: `gitHub.searchRepository(map.get("gitHubsearch"));` where the `Map<String, String> map` test argument is stored using a dataProvider. The property "gitHubsearch" must be stored inside demoTest.properties.
 * Verification: `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult")))**.get()**;` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
 
-`import org.springframework.beans.factory.annotation.Autowired;`
-`import org.testng.annotations.Test;`
-
-`import com.automation.seletest.core.selenium.configuration.SessionControl;`<br>
-`import com.automation.seletest.core.services.annotations.DataSource;`<br>
-`import com.automation.seletest.core.services.annotations.SeleniumTest;`<br>
-`import com.automation.seletest.core.services.annotations.SeleniumTest.AssertionType;`<br>
-`import com.automation.seletest.core.services.annotations.SeleniumTest.DriverType;`<br>
-`import com.automation.seletest.core.spring.SeletestWebTestBase;`<br>
-`import com.automation.seletest.pagecomponents.pageObjects.GitHubSearchResultPage.GitHubSearchPageLocators;`<br>
-
-
 `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`
 `@SeleniumTest`
 `public class GitHubSearch extends SeletestWebTestBase{`
