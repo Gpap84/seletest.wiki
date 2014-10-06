@@ -156,6 +156,8 @@ First we store any of the elements we want to interact with in enum class.
     `// Abstract method which need to be implemented`
     `public abstract String log();`
 `}`
+***
+
 
 We can implement abstract log method for any locator in order to print a description of locators (more readable) whenever we run the test that uses the specific Object.
 
@@ -198,4 +200,6 @@ In order Spring to instantiate a bean for the PO we need to create META-INF/spri
  `<context:component-scan base-package="**com.automation.seletest.pagecomponents.PageObjects**.*"/>`<br>
 
 `</beans>`
+***
+
 
