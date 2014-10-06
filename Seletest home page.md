@@ -79,7 +79,7 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 ![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)
 
-* **parameter name="browserType" value=""**: Is the browser type for tests run against selenium grid which can take values:<br>
+* **parameter name="browserType"**: Is the browser type for tests run against selenium grid which can take values:<br>
 **"chrome","firefox","ie","phantomJs"**
 
 * **parameter name="APILogs"**: Is the parameter that defines if we want to have extra logs in our reports for Page Objects-Page Facades execution
@@ -202,4 +202,43 @@ In order Spring to instantiate a bean for the PO we need to create META-INF/spri
 `</beans>`
 ***
 
+Now let us write our first test:
 
+Create a class under src/test/java named GitHubSearch with configuration as follows:
+
+* `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`. Is the properties file where the test data are stored.
+* Extend BaseClass: _**SeletestWebTestBase**_ in order to specify the initialization phase (BeforeTest-BeforeMethod-BeforeClass).
+* Autowire Page Object:<br>
+`@Autowired`<br>
+`GitHubPage gitHub;`<br>
+* Test Method annotation `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)` where we specify if the test contains multiple verifications then if the verification throw exception we have AssertionType.HARD or if we want to execute all of them and decide of the test status after invocation of test method AssertionType.SOFT. The driverType is used if we want to execute with WebDriver or WebDriverBacked.
+* Action: `gitHub.searchRepository(map.get("gitHubsearch"));` where the `Map<String, String> map` test argument is stored using a dataProvider. The property "gitHubsearch" must be stored inside demoTest.properties.
+* Verification: `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult")))**.get()**;` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
+
+`import org.springframework.beans.factory.annotation.Autowired;`
+`import org.testng.annotations.Test;`
+
+`import com.automation.seletest.core.selenium.configuration.SessionControl;`<br>
+`import com.automation.seletest.core.services.annotations.DataSource;`<br>
+`import com.automation.seletest.core.services.annotations.SeleniumTest;`<br>
+`import com.automation.seletest.core.services.annotations.SeleniumTest.AssertionType;`<br>
+`import com.automation.seletest.core.services.annotations.SeleniumTest.DriverType;`<br>
+`import com.automation.seletest.core.spring.SeletestWebTestBase;`<br>
+`import com.automation.seletest.pagecomponents.pageObjects.GitHubSearchResultPage.GitHubSearchPageLocators;`<br>
+
+
+`@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`<br>
+`@SeleniumTest`<br>
+`public class GitHubSearch extends SeletestWebTestBase{`<br>
+
+    `@Autowired`<br>
+    `GitHubPage gitHub;`<br>
+
+    `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`<br>
+    `@Test`<br>
+    `public void gitHubSearch(Map<String, String> map) throws InterruptedException, ExecutionException{`<br>
+        `gitHub.openPage().searchRepository(map.get("gitHubsearch"));`<br>
+        `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();`<br>
+    `}`<br>
+
+`}`<br>
