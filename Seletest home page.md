@@ -9,6 +9,7 @@ Topics:<br>
 1. [Configuration of development environment](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment)<br>
 2. [Create Spring MVC project](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#create-a-simple-spring-project-from-sts-tool)<br>
 3. [Project configuration](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#project-configuration)<br>
+4. [TestNG xml template](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#testng-xml-configuration)
 
 
 
