@@ -6,7 +6,7 @@ Selenium is an open source tool for automating user interaction with various bro
 
 
 Topics:
-1. [https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment](Configuration of a development environment)
+1. [Configuration of development environment](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment)
 
 
 
