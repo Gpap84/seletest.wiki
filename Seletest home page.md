@@ -5,9 +5,9 @@
 Selenium is an open source tool for automating user interaction with various browsers. This project is targeting to create a simple way of writing test scripts running in a local environment or against a remote machine using Selenium Grid server. 
 
 
-Topics:
-1. [Configuration of development environment](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment)
-2. [Create Spring MVC project](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#create-a-simple-spring-project-from-sts-tool)
+Topics:<br>
+1. [Configuration of development environment](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#configuration-of-a-development-environment)<br>
+2. [Create Spring MVC project](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#create-a-simple-spring-project-from-sts-tool)<br>
 3. 
 
 
