@@ -122,27 +122,26 @@ Here we will create a page object for example GitHubPage:
 
 First we store any of the elements we want to interact with in enum class. 
 
-`public enum GitHubPageLocators {`
+`public enum GitHubPageLocators {`<br>
+        `BTN_SIGN_IN(jquery=a:contains(Sign in)){`<br>
+           `@Override`<br>
+            `public String log() {`<br>
+              `return Button Sign in used with locator BTN_SIGN_IN.get();`<br>
+            `}`<br>
+        `},`<br>
+        `BTN_SEARCH(name=q) {`<br>
+            `@Override`<br>
+            `public String log() {`<br>
+               `return Button Search used with locator BTN_SEARCH.get();`<br>
+           `}`<br>
+        `},`<br>
+        `;`<br>
 
-        `BTN_SIGN_IN(jquery=a:contains(Sign in)){`
-           `@Override`
-            `public String log() {`
-              `return Button Sign in used with locator BTN_SIGN_IN.get();`
-            `}`
-        `},`
-        `BTN_SEARCH(name=q) {`
-            `@Override`
-            `public String log() {`
-               `return Button Search used with locator BTN_SEARCH.get();`
-           `}`
-        `},`
-        `;`
+  ` private final String myLocator;`
 
-   private final String myLocator;
-
-   GitHubPageLocators(String locator) {
-        ``myLocator = locator;
-    }
+   `GitHubPageLocators(String locator) {`
+        `myLocator = locator;`
+    `}`
 
     public String get() {
         return myLocator;
@@ -205,14 +204,21 @@ Now let us write our first test:
 
 Create a class under src/test/java named GitHubSearch with configuration as follows:
 
-* `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`. Is the properties file where the test data are stored.
-* Extend BaseClass: _**SeletestWebTestBase**_ in order to specify the initialization phase (BeforeTest-BeforeMethod-BeforeClass).
+* `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`: Test Input Data
+* Extend BaseClass: _**SeletestWebTestBase**_  specifying the initialization phase.
 * Autowire Page Object:<br>
 `@Autowired`<br>
 `GitHubPage gitHub;`<br>
-* Test Method annotation `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)` where we specify if the test contains multiple verifications then if the verification throw exception we have AssertionType.HARD or if we want to execute all of them and decide of the test status after invocation of test method AssertionType.SOFT. The driverType is used if we want to execute with WebDriver or WebDriverBacked.
-* Action: `gitHub.searchRepository(map.get("gitHubsearch"));` where the `Map<String, String> map` test argument is stored using a dataProvider. The property "gitHubsearch" must be stored inside demoTest.properties.
-* Verification: `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult")))**.get()**;` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
+* `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`
+`AssertionType.HARD`:Verification methods throw AssertionError
+`AssertionType.SOFT`:Verification methods throw AssertionError after invocation of @Test
+* **Action**:<br>
+`gitHub.searchRepository(map.get("gitHubsearch"));` 
+The property "gitHubsearch" must be stored inside demoTest.properties.
+* **Verification**<br>
+`SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
+
+_**Complete Example**_
 
 `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`<br>
 `@SeleniumTest`<br>
