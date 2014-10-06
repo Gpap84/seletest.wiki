@@ -11,7 +11,7 @@ Topics:<br>
 3. [Project configuration](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#project-configuration)<br>
 4. [TestNG xml template](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#testng-xml-configuration)
 5. [TestNG listeners](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#listeners-section)
-
+6. [Page Object pattern](https://github.com/GiannisPapadakis/Seletest/wiki/Seletest-home-page#page-objects-design-step-by-step)
 
 
 
