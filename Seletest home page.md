@@ -227,18 +227,17 @@ Create a class under src/test/java named GitHubSearch with configuration as foll
 `import com.automation.seletest.pagecomponents.pageObjects.GitHubSearchResultPage.GitHubSearchPageLocators;`<br>
 
 
-`@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`<br>
-`@SeleniumTest`<br>
-`public class GitHubSearch extends SeletestWebTestBase{`<br>
+`@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`
+`@SeleniumTest`
+`public class GitHubSearch extends SeletestWebTestBase{`
+    `@Autowired`
+    `GitHubPage gitHub;`
 
-    `@Autowired`<br>
-    `GitHubPage gitHub;`<br>
+    `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`
+    `@Test`
+    `public void gitHubSearch(Map<String, String> map) throws InterruptedException, ExecutionException{`
+        `gitHub.openPage().searchRepository(map.get("gitHubsearch"));`
+        `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();`
+    `}`
 
-    `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`<br>
-    `@Test`<br>
-    `public void gitHubSearch(Map<String, String> map) throws InterruptedException, ExecutionException{`<br>
-        `gitHub.openPage().searchRepository(map.get("gitHubsearch"));`<br>
-        `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();`<br>
-    `}`<br>
-
-`}`<br>
+`}`
