@@ -124,39 +124,38 @@ First we store any of the elements we want to interact with in enum class.
 
 `public enum GitHubPageLocators {`
 
-        `BTN_SIGN_IN("jquery=a:contains(Sign in)") {`
-            `@Override`
+        `BTN_SIGN_IN(jquery=a:contains(Sign in)){`
+           `@Override`
             `public String log() {`
-               `return "Button \"Sign in\" used with locator: '" + BTN_SIGN_IN.get() + "'!!!";`
-            `}<br>`
-        `},`
-        `BTN_SEARCH("name=q") {`
-            `@Override`
-            `public String log() {`
-                `return "Button Search used with locator: '" + BTN_SEARCH.get() + "'!!!";`
+              `return Button Sign in used with locator BTN_SIGN_IN.get();`
             `}`
+        `},`
+        `BTN_SEARCH(name=q) {`
+            `@Override`
+            `public String log() {`
+               `return Button Search used with locator BTN_SEARCH.get();`
+           `}`
         `},`
         `;`
 
-   ` private final String myLocator;`
+   private final String myLocator;
 
-    `GitHubPageLocators(String locator) {`
-        ``myLocator = locator;`
-    `}`
+   GitHubPageLocators(String locator) {
+        ``myLocator = locator;
+    }
 
-    `public String get() {`
-        `return myLocator;`
-    `}`
+    public String get() {
+        return myLocator;
+    }
 
-    `//Get a locator from enum with parameters`
-    `public String getWithParam(Object... parameters) {`
-        `return MessageFormat.format(myLocator, parameters);`
-    `}`
+    //Get a locator from enum with parameters
+    public String getWithParam(Object... parameters) {
+        return MessageFormat.format(myLocator, parameters);
+    }
 
-    `// Abstract method which need to be implemented`
-    `public abstract String log();`
-`}`
-***
+    // Abstract method which need to be implemented
+    public abstract String log();
+}
 
 
 We can implement abstract log method for any locator in order to print a description of locators (more readable) whenever we run the test that uses the specific Object.
