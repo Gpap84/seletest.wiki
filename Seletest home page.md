@@ -69,22 +69,22 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 ![suitexml](https://cloud.githubusercontent.com/assets/3785668/4515043/e58321aa-4ba3-11e4-9ef1-1cd19d148b9e.png)<br><br><br>
 
-* **parameter name="hostURL" value=""**: Is the target host url of the web app under test. It can be defined on \<suite\> tag level - \<test\> tag level or even \<class\> tag level.
+* **parameter name="hostURL"**: Is the target host url of the web app under test. It can be defined on \<suite\> tag level - \<test\> tag level or even \<class\> tag level.
 
-* **parameter name="gridHost" value=""**: Is the Url of the selenium grid server if we want to run against one grid server.
+* **parameter name="gridHost"**: Is the Url of the selenium grid server if we want to run against one grid server.
 
-* **parameter name="gridPort" value=""**: Is the port of selenium grid server.
+* **parameter name="gridPort"**: Is the port of selenium grid server.
 
-* **parameter name="profileDriver" value=""**: Is the custom profile that defines the type of Driver to use. Here we have possible values in the table below:
+* **parameter name="profileDriver"**: Is the custom profile that defines the type of Driver to use. Here we have possible values in the table below:
 
 ![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)
 
 * **parameter name="browserType" value=""**: Is the browser type for tests run against selenium grid which can take values:<br>
 **"chrome","firefox","ie","phantomJs"**
 
-* **parameter name="APILogs" value=""**: Is the parameter that defines if we want to have extra logs in our reports for Page Objects-Page Facades execution
+* **parameter name="APILogs"**: Is the parameter that defines if we want to have extra logs in our reports for Page Objects-Page Facades execution
 
-* **parameter name="JVMLogs" value=""**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
+* **parameter name="JVMLogs"**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
 
 ### Listeners section
 
@@ -103,4 +103,99 @@ In this section we will create abstract layer to test scripts to achieve maintan
 1. Page Objects
 
 They are stored under src/main/java. This classes extends an Abstract class that can give us the ability to get all the interfaces available. 
+
+**Abstract Page**
+
+Returns objects using factory pattern for choosing Controller(WebDriver-WebDriverBacked) and ActionsBuilder interfaces. 
+
+`public MainController webControl() {`<br>
+        `return factoryStrategy.getControllerStrategy(SessionContext.getSession().getControllerStrategy());`<br>
+    `}`
+
+` public ActionsBuilderController actionsControl() {`<br>
+        `return factoryStrategy.getActionsStrategy(SessionContext.getSession().getActionsStrategy());`<br>
+ `}`<br>
+
+**Page Object**
+
+Here we will create a page object for example GitHubPage:
+
+First we store any of the elements we want to interact with in enum class. 
+
+`public enum GitHubPageLocators {`
+
+        `BTN_SIGN_IN("jquery=a:contains(Sign in)") {`
+            `@Override`
+            `public String log() {`
+               `return "Button \"Sign in\" used with locator: '" + BTN_SIGN_IN.get() + "'!!!";`
+            `}<br>`
+        `},`
+        `BTN_SEARCH("name=q") {`
+            `@Override`
+            `public String log() {`
+                `return "Button Search used with locator: '" + BTN_SEARCH.get() + "'!!!";`
+            `}`
+        `},`
+        `;`
+
+   ` private final String myLocator;`
+
+    `GitHubPageLocators(String locator) {`
+        ``myLocator = locator;`
+    `}`
+
+    `public String get() {`
+        `return myLocator;`
+    `}`
+
+    `//Get a locator from enum with parameters`
+    `public String getWithParam(Object... parameters) {`
+        `return MessageFormat.format(myLocator, parameters);`
+    `}`
+
+    `// Abstract method which need to be implemented`
+    `public abstract String log();`
+`}`
+
+We can implement abstract log method for any locator in order to print a description of locators (more readable) whenever we run the test that uses the specific Object.
+
+Writing the Locator strategy have in mind that the first element should be the parent element of the PO...We can use the parent to focus and find any child elements with the other locators.
+
+Writing functions in PO in order to avoid huge POs we need to summarize actions in PO (UI). For example i need to search in GitHub for a project:
+
+` /**`<br>
+     `* Performs a search`<br>
+     `* @return GitHubPage `<br>
+     `*/`<br>
+    `public GitHubPage searchRepository(String search) {`<br>
+        `webControl().type(GitHubPageLocators.BTN_SEARCH.get(),search);`<br>
+        `actionsControl().press(KeyInfo.ENTER).performActions();`<br>
+        `return this;`<br>
+`}`<br>
+
+For this scenario in PO we are first typing name of project to search and we are performing a key "Enter" release using Actions builder.
+
+It is critical to have an abstraction that will limit the effort for maintainance after a new feature is added in app. So try to combine actions for method implementation in PO. For interacting with multiple POs we will see the **Page Facade** pattern later on. 
+
+Every PO is annotated with @Component. Such classes are considered as candidates for auto-detection
+when using annotation-based configuration and classpath scanning with Spring.
+
+In order Spring to instantiate a bean for the PO we need to create META-INF/spring/test-beans.xml under src/test/resources with the following content:
+
+`<?xml version="1.0" encoding="UTF-8"?>`<br>
+`<beans xmlns="http://www.springframework.org/schema/beans"`<br>
+ `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"`<br>
+ `xmlns:lang="http://www.springframework.org/schema/lang"<br> xmlns:context="http://www.springframework.org/schema/context"`<br>
+ `xsi:schemaLocation="`<br>
+`http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd`<br>
+`http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.0.xsd`<br>
+`http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd">`<br>
+ 
+ `<context:annotation-config />`<br>
+ `<aop:aspectj-autoproxy />`<br>
+
+ `<!-- Use @Component for page objects -->`<br>
+ `<context:component-scan base-package="**com.automation.seletest.pagecomponents.PageObjects**.*"/>`<br>
+
+`</beans>`
 
