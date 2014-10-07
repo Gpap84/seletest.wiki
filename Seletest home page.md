@@ -97,6 +97,13 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 * **parameter name="JVMLogs"**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
 
+In order to run an xml file from STS you need to specify VM arguments as follow:
+Right-Click to xml and press Run as... In the window got Arguments tab and in VM arguments use: 
+`-javaagent:${settings.localRepository}/org/springframework/spring-agent/2.5.6/spring-agent-2.5.6.jar`
+`-noverify `
+
+![](https://cloud.githubusercontent.com/assets/3785668/4542313/66ef2288-4e20-11e4-92e1-8fec1970400d.png)
+
 ### Listeners section
 
 If we run testNG xml from IDE and not from a project management tool such as Maven (we will see later how to run tests with maven) we must define also listener classes:
