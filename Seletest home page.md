@@ -98,9 +98,9 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 * **parameter name="JVMLogs"**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
 
 In order to run an xml file from STS you need to specify VM arguments as follow:
-Right-Click to xml and press Run as... In the window got Arguments tab and in VM arguments use: 
-`-javaagent:${settings.localRepository}/org/springframework/spring-agent/2.5.6/spring-agent-2.5.6.jar`
-`-noverify `
+Right-Click to xml and press Run as... In the window got Arguments tab and in VM arguments use: <br>
+`-javaagent:${MavenRepo}/org/springframework/spring-agent/2.5.6/spring-agent-2.5.6.jar`<br>
+`-noverify `<br>
 
 ![](https://cloud.githubusercontent.com/assets/3785668/4542313/66ef2288-4e20-11e4-92e1-8fec1970400d.png)
 
@@ -118,21 +118,13 @@ If we run testNG xml from IDE and not from a project management tool such as Mav
 
 In this section we will create abstract layer to test scripts to achieve maintanability. There are two specific patterns that will give us the ability to achieve this **Page Object Pattern** and for conclusion using **Page Facade Pattern** will create business logic to our project.
 
-1. Page Objects
-
 They are stored under src/main/java. This classes extends an Abstract class that can give us the ability to get all the interfaces available. 
 
 **Abstract Page**
 
 Returns objects using factory pattern for choosing Controller(WebDriver-WebDriverBacked) and ActionsBuilder interfaces. 
 
-`public MainController webControl() {`<br>
-        `return factoryStrategy.getControllerStrategy(SessionContext.getSession().getControllerStrategy());`<br>
-    `}`
-
-` public ActionsBuilderController actionsControl() {`<br>
-        `return factoryStrategy.getActionsStrategy(SessionContext.getSession().getActionsStrategy());`<br>
- `}`<br>
+![controllers](https://cloud.githubusercontent.com/assets/3785668/4560383/9c01e206-4ef4-11e4-97cd-14c52fe0e728.png)
 
 **Page Object**
 
@@ -140,44 +132,10 @@ Here we will create a page object for example GitHubPage:
 
 First we store any of the elements we want to interact with in enum class. 
 
-`public enum GitHubPageLocators {`<br>
-        `BTN_SIGN_IN(jquery=a:contains(Sign in)){`<br>
-           `@Override`<br>
-            `public String log() {`<br>
-              `return Button Sign in used with locator BTN_SIGN_IN.get();`<br>
-            `}`<br>
-        `},`<br>
-        `BTN_SEARCH(name=q) {`<br>
-            `@Override`<br>
-            `public String log() {`<br>
-               `return Button Search used with locator BTN_SEARCH.get();`<br>
-           `}`<br>
-        `},`<br>
-        `;`<br>
-
-  ` private final String myLocator;`
-
-   `GitHubPageLocators(String locator) {`
-        `myLocator = locator;`
-    `}`
-
-    public String get() {
-        return myLocator;
-    }
-
-    //Get a locator from enum with parameters
-    public String getWithParam(Object... parameters) {
-        return MessageFormat.format(myLocator, parameters);
-    }
-
-    // Abstract method which need to be implemented
-    public abstract String log();
-}
+![enum](https://cloud.githubusercontent.com/assets/3785668/4560413/dbf240a4-4ef4-11e4-9bc0-d6b6d77131ac.png)
 
 
 We can implement abstract log method for any locator in order to print a description of locators (more readable) whenever we run the test that uses the specific Object.
-
-Writing the Locator strategy have in mind that the first element should be the parent element of the PO...We can use the parent to focus and find any child elements with the other locators.
 
 Writing functions in PO in order to avoid huge POs we need to summarize actions in PO (UI). For example i need to search in GitHub for a project:
 
@@ -222,7 +180,7 @@ Now let us write our first test:
 
 Create a class under src/test/java named GitHubSearch with configuration as follows:
 
-* `@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`: Test Input Data
+* `@DataSource(filePath=...)`: Test Input Data
 * Extend BaseClass: _**SeletestWebTestBase**_  specifying the initialization phase.
 * Autowire Page Object:<br>
 `@Autowired`<br>
@@ -234,7 +192,7 @@ Create a class under src/test/java named GitHubSearch with configuration as foll
 `gitHub.searchRepository(map.get("gitHubsearch"));` 
 The property "gitHubsearch" must be stored inside demoTest.properties.
 * **Verification**<br>
-`SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
+`SessionControl.verifyController().elementPresent(...).get();` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
 
 _**Complete Example**_
 
