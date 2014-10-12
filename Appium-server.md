@@ -13,3 +13,7 @@ Running tests on emulators:
 * In order to find out the appPackage and appActivity for the .apk under test go to build_tools under SDK folder and execute `aapt dump badging "path to .apk"`
 
 ![appdetails](https://cloud.githubusercontent.com/assets/3785668/4515207/5edd8b56-4bb0-11e4-8809-5826081b37d0.png)
+
+## Inspect Mobile Elements using uiAutomator
+
+
