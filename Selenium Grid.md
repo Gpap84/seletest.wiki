@@ -10,7 +10,7 @@ Selenium tests on port HubPort. If you browse to http://localhost:HubPort/grid/c
 on the Hub machine, it will display the configuration of Hub and the registered nodes:
 
 * Create a bat file with following content in order to register a node:
-`java -jar sele## nium-server-standalone-version.jar -Dwebdriver.chrome.driver=.../chromedriver.exe -role node -hub http://HubIP:HubPort/grid/register -nodeConfig nodeConfig.json`
+`java -jar selenium-server-standalone-version.jar -Dwebdriver.chrome.driver=.../chromedriver.exe -role node -hub http://HubIP:HubPort/grid/register -nodeConfig nodeConfig.json`
 
 Here we use a json file with all of the information for the node:
 
