@@ -196,17 +196,4 @@ The property "gitHubsearch" must be stored inside demoTest.properties.
 
 _**Complete Example**_
 
-`@DataSource(filePath="./target/test-classes/DataSources/demoTest.properties")`<br>
-`@SeleniumTest`<br>
-`public class GitHubSearch extends SeletestWebTestBase{`<br>
-    `@Autowired`
-    `GitHubPage gitHub;`
-
-    `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`
-    `@Test`
-    `public void gitHubSearch(Map<String, String> map) throws InterruptedException, ExecutionException{`
-        `gitHub.openPage().searchRepository(map.get("gitHubsearch"));`
-        `SessionControl.verifyController().elementPresent(GitHubSearchPageLocators.TXT_RESULT_HEADER.getWithParams(map.get("gitHubExpectedResult"))).get();`
-    `}`
-
-`}`
+![test](https://cloud.githubusercontent.com/assets/3785668/4641277/ab1c4f5c-5434-11e4-8555-e833868811f2.png)
