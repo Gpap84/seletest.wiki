@@ -156,41 +156,21 @@ It is critical to have an abstraction that will limit the effort for maintainanc
 Every PO is annotated with @Component. Such classes are considered as candidates for auto-detection
 when using annotation-based configuration and classpath scanning with Spring.
 
-In order Spring to instantiate a bean for the PO we need to create META-INF/spring/test-beans.xml under src/test/resources with the following content:
+In order Spring to instantiate a bean for the PO-PF we need to create META-INF/spring/test-beans.xml under src/test/resources with the following content:
 
-`<?xml version="1.0" encoding="UTF-8"?>`<br>
-`<beans xmlns="http://www.springframework.org/schema/beans"`<br>
- `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"`<br>
- `xmlns:lang="http://www.springframework.org/schema/lang"<br> xmlns:context="http://www.springframework.org/schema/context"`<br>
- `xsi:schemaLocation="`<br>
-`http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd`<br>
-`http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-4.0.xsd`<br>
-`http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd">`<br>
- 
- `<context:annotation-config />`<br>
- `<aop:aspectj-autoproxy />`<br>
+![test-beans](https://cloud.githubusercontent.com/assets/3785668/4641464/b7c44f4a-5437-11e4-99a3-5a0986c49ce2.png)
 
- `<!-- Use @Component for page objects -->`<br>
- `<context:component-scan base-package="**com.automation.seletest.pagecomponents.PageObjects**.*"/>`<br>
-
-`</beans>`
-***
-
-Now let us write our first test:
-
-Create a class under src/test/java named GitHubSearch with configuration as follows:
+_**Test Class example**_:
 
 * `@DataSource(filePath=...)`: Test Input Data
 * Extend BaseClass: _**SeletestWebTestBase**_  specifying the initialization phase.
-* Autowire Page Object:<br>
-`@Autowired`<br>
-`GitHubPage gitHub;`<br>
+* Autowire your Page Objects
 * `@SeleniumTest(assertion=AssertionType.HARD, driver=DriverType.WEBDRIVER)`
 `AssertionType.HARD`:Verification methods throw AssertionError
 `AssertionType.SOFT`:Verification methods throw AssertionError after invocation of @Test
 * **Action**:<br>
 `gitHub.searchRepository(map.get("gitHubsearch"));` 
-The property "gitHubsearch" must be stored inside demoTest.properties.
+The property **gitHubsearch ** must be stored inside **demoTest.properties**.
 * **Verification**<br>
 `SessionControl.verifyController().elementPresent(...).get();` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
 
