@@ -170,7 +170,7 @@ _**Test Class example**_:
 `AssertionType.SOFT`:Verification methods throw AssertionError after invocation of @Test
 * **Action**:<br>
 `gitHub.searchRepository(map.get("gitHubsearch"));` 
-The property **gitHubsearch ** must be stored inside **demoTest.properties**.
+The property **gitHubsearch** must be stored inside **demoTest.properties**.
 * **Verification**<br>
 `SessionControl.verifyController().elementPresent(...).get();` where we have to get the asynchronous result in order the main thread to wait the result from Spring Task Executor...(Be careful if we do not get the AsyncResult then the test will pass even if the result of the assertion is failed).
 
