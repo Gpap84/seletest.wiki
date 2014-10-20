@@ -93,10 +93,6 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 * **parameter name="browserType"**: Is the browser type for tests run against selenium grid which can take values:<br>
 **"chrome","firefox","ie","phantomJs"**
 
-* **parameter name="APILogs"**: Is the parameter that defines if we want to have extra logs in our reports for Page Objects-Page Facades execution
-
-* **parameter name="JVMLogs"**: Is the parameter that defines if we want to have logs for JVM memory usage during test execution. It is very useful for monitoring JVM.
-
 In order to run an xml file from STS you need to specify VM arguments as follow:
 Right-Click to xml and press Run as... In the window got Arguments tab and in VM arguments use: <br>
 `-javaagent:${MavenRepo}/org/springframework/spring-agent/2.5.6/spring-agent-2.5.6.jar`<br>
@@ -116,7 +112,7 @@ If we run testNG xml from IDE and not from a project management tool such as Mav
 
 ## Page Objects Design step by step
 
-In this section we will create abstract layer to test scripts to achieve maintanability. There are two specific patterns that will give us the ability to achieve this **Page Object Pattern** and for conclusion using **Page Facade Pattern** will create business logic to our project.
+In this section we will create abstract layer to test scripts to achieve maintainability. There are two specific patterns that will give us the ability to achieve this **Page Object Pattern** and for conclusion using **Page Facade Pattern** will create business logic to our project.
 
 They are stored under src/main/java. This classes extends an Abstract class that can give us the ability to get all the interfaces available. 
 
@@ -177,3 +173,19 @@ The property **gitHubsearch** must be stored inside **demoTest.properties**.
 _**Complete Example**_
 
 ![test](https://cloud.githubusercontent.com/assets/3785668/4641277/ab1c4f5c-5434-11e4-8555-e833868811f2.png)
+
+### Asynchronous Verifications
+
+Using @Async in verification methods we are able to run multiple assertions in parallel using Spring Task Executor. It is extremely useful while testing dynamic web apps (e.g AngularJS).
+In order the session to wait those assertions to finish before exiting execution we need to implement a mechanism inside our tests. So if we start two assertions in parallel it would look like:<br>
+`Future<?> verification=SessionControl.verifyController()....`<br>
+`Future<?> verification=SessionControl.verifyController()....`<br>
+
+After the assertions statements we need to have a wait timeout like this:<br>
+`while (!verification.isDone() && !verification1.isDone() && !verification2.isDone()) {`<br>
+            `Thread.sleep(10); //millisecond pause between each check`<br>
+`}`<br>
+
+For serial execution we need to get the result of each assertion so the example would look like:<br>
+`SessionControl.verifyController().assertion.get();`<br>
+`SessionControl.verifyController().assertion2.get();`<br>
