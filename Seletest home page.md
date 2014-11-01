@@ -189,3 +189,6 @@ After the assertions statements we need to have a wait timeout like this:<br>
 For serial execution we need to get the result of each assertion so the example would look like:<br>
 `SessionControl.verifyController().assertion.get();`<br>
 `SessionControl.verifyController().assertion2.get();`<br>
+
+<b>ReportNG result for test execution</b>
+![results](https://cloud.githubusercontent.com/assets/3785668/4871445/6f26c484-61b6-11e4-8619-cb842ae16fd8.png)
