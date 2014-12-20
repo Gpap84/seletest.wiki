@@ -19,36 +19,34 @@ Topics:<br>
 
 In order to create your test infastructure in your environment you must follow some steps.
 
-* Download apache maven as project management tool ([Maven download page](http://maven.apache.org/download.cgi))
-For changing the local maven repo (folder where all the dependencies are going to be stored) locate settings.xml under ApacheMavenDownload\apache-maven-version\conf\settings.xml and change localRepository.../localRepository with the local path that you want to download all the jar libraries.<br>
-* Download your favorite IDE (Eclipse or STS). If you download STS apache maven will be downloaded also [https://spring.io/tools/sts/all](STS download site)<br>
-* For TestNG to run from your IDE you need to download the testng plugin and install ot to STS as described here.<br>
-Go to Help --> Install New Software --> Press "Add..."
+* **Apache Maven installation**: Download latest apache maven tool ([Maven download page](http://maven.apache.org/download.cgi))
+      1. Change local maven repo (folder where all the dependencies are going to be stored): locate settings.xml under ApacheMaven\conf\settings.xml and change localRepository tag with the local path that you want to download all the third party libraries (by default the local repo is located under ~.m2/repository)
+      2. Change the proxy host in proxies tag
+      3. Create M2_HOME system variable from Advanced System Settings and point to the maven directory. Add %M2_HOME%\bin to PATH variable
+
+* **Spring Tool Suite installation**: Download your favorite IDE ([STS IDE](https://spring.io/tools/sts/all)) and extract the contents to a local folder
+* **STS TestNG plugin**: Download the TestNG plugin and install to STS as described here:
+Go to Help --> Install New Software --> Press "Add..." and add the Update URL.
 <br>
-![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)<br>
+![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)
 
-In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory.<br>
+In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory
 
-![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)<br><br>
+![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)
 
-* For maven you need to point to the settings.xml from IDE navigating to Window --> Preferences --> Maven --> User Settings. There you can browse to the settings.xml file.<br>
-![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)<br>
+* **Apache Maven STS setup**: Window --> Preferences --> Maven --> User Settings. There you can browse to the settings.xml file that you have configured
+![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)
 
-* Download [Java JDK version 1.7](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) if not already installed.<br>
-In order to compile your project in IDE you need also to configure IDE to use the version of JDK you installed.<br>
+* **JAVA installation**: Download [Java JDK version 1.7](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) if not already installed and set JAVA_HOME environment variable from Advanced System Settings and set %JAVA_HOME%\bin to PATH variable.
+JAVA STS setup: Open STS navigate to Window --> Preferences --> Java --> Installed JREs and press "Add...". There browse to the JRE home of your downloaded JDK
 
-
-Open IDE navigate to Window --> Preferences --> Java --> Installed JREs and press "Add...". There browse to the JRE home of your downloaded JDK.<br>
-
-
-![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)<br>
-
+![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)
 
 ### Create a simple spring project from STS tool
 
 * Register IDE with project lombok:<br>
 
-  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jat and in the new window install STS.exe tool to lombok.![Lombok](https://cloud.githubusercontent.com/assets/3785668/4511570/58613f18-4b36-11e4-9e00-204a60bc4aab.png)
+  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jar and in the new window install STS.exe tool to lombok.![Lombok](https://cloud.githubusercontent.com/assets/3785668/4511570/58613f18-4b36-11e4-9e00-204a60bc4aab.png)
 
 * In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
 ![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)<br><br>
@@ -173,22 +171,6 @@ The property **gitHubsearch** must be stored inside **demoTest.properties**.
 _**Complete Example**_
 
 ![test](https://cloud.githubusercontent.com/assets/3785668/4641277/ab1c4f5c-5434-11e4-8555-e833868811f2.png)
-
-### Asynchronous Verifications
-
-Using @Async in verification methods we are able to run multiple assertions in parallel using Spring Task Executor. It is extremely useful while testing dynamic web apps (e.g AngularJS).
-In order the session to wait those assertions to finish before exiting execution we need to implement a mechanism inside our tests. So if we start two assertions in parallel it would look like:<br>
-`Future<?> verification=SessionControl.verifyController()....`<br>
-`Future<?> verification=SessionControl.verifyController()....`<br>
-
-After the assertions statements we need to have a wait timeout like this:<br>
-`while (!verification.isDone() && !verification1.isDone() && !verification2.isDone()) {`<br>
-            `Thread.sleep(10); //millisecond pause between each check`<br>
-`}`<br>
-
-For serial execution we need to get the result of each assertion so the example would look like:<br>
-`SessionControl.verifyController().assertion.get();`<br>
-`SessionControl.verifyController().assertion2.get();`<br>
 
 <b>ReportNG result for test execution</b>
 ![results](https://cloud.githubusercontent.com/assets/3785668/4871445/6f26c484-61b6-11e4-8619-cb842ae16fd8.png)
