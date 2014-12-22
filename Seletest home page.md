@@ -28,25 +28,25 @@ In order to create your test infastructure in your environment you must follow s
 * **STS TestNG plugin**: Download the TestNG plugin and install to STS as described here:
 Go to Help --> Install New Software --> Press "Add..." and add the Update URL.
 <br>
-![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)
+![Download TestNG eclipse plugin](https://cloud.githubusercontent.com/assets/3785668/4496588/1064010c-4a67-11e4-9be4-0fcddd7b483c.png)<br><br>
 
 In order to see the output of ReportNG library (Results of tests) you must configure the path as shown in the following screen. Go to Window-->Preferences-->TestNG and configure output directory
 
-![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)
+![TestNG directory for reports](https://cloud.githubusercontent.com/assets/3785668/4496635/e12e1098-4a67-11e4-9580-e2c9cea240e2.png)<br><br>
 
 * **Apache Maven STS setup**: Window --> Preferences --> Maven --> User Settings. There you can browse to the settings.xml file that you have configured
-![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)
+![Maven settings.xml](https://cloud.githubusercontent.com/assets/3785668/4496841/bfa8c632-4a69-11e4-910b-f16d8a4a4844.png)<br><br>
 
 * **JAVA installation**: Download [Java JDK version 1.7](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) if not already installed and set JAVA_HOME environment variable from Advanced System Settings and set %JAVA_HOME%\bin to PATH variable.
 JAVA STS setup: Open STS navigate to Window --> Preferences --> Java --> Installed JREs and press "Add...". There browse to the JRE home of your downloaded JDK
 
-![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)
+![Install JDK to IDE](https://cloud.githubusercontent.com/assets/3785668/4505370/5ee731d2-4af3-11e4-9267-97df446c6d09.png)<br><br><br><br>
 
 ### Create a simple spring project from STS tool
 
 * Register IDE with project lombok:<br>
 
-  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jar and in the new window install STS.exe tool to lombok.![Lombok](https://cloud.githubusercontent.com/assets/3785668/4511570/58613f18-4b36-11e4-9e00-204a60bc4aab.png)
+  Navigate to local maven repository and to path org\projectlombok\lombok\1.14.0. Double click the jar and in the new window install STS.exe tool to lombok.![Lombok](https://cloud.githubusercontent.com/assets/3785668/4511570/58613f18-4b36-11e4-9e00-204a60bc4aab.png)<br><br>
 
 * In order to proceed we need to create the structure of the test project. Navigate to File --> New --> Other --> Spring --> Spring Project. In the new window provide the name of the project and select Simple Spring Maven template. With this template source folders src/main/java, src/test/java and src/main/resources will be created.
 ![Spring Project](https://cloud.githubusercontent.com/assets/3785668/4505570/45d89678-4af7-11e4-86b9-3a43a51e53b7.png)<br><br>
@@ -58,17 +58,17 @@ a] pom.xml setup:
 * Repository and artifact for downloading Seletest jar:<br>
 
 ![repo](https://cloud.githubusercontent.com/assets/3785668/4512733/cb9308ba-4b43-11e4-8101-905376c28c6e.png)<br><br>
-![seletest](https://cloud.githubusercontent.com/assets/3785668/4512750/02aa9048-4b44-11e4-9444-98ba48f35769.png)
+![seletest](https://cloud.githubusercontent.com/assets/3785668/4512750/02aa9048-4b44-11e4-9444-98ba48f35769.png)<br><br>
 
 * Slf4j and logback-classic in order to print logs to console:
 
-![](https://cloud.githubusercontent.com/assets/3785668/4512523/828326de-4b41-11e4-97e8-defbc0366401.png)
+![](https://cloud.githubusercontent.com/assets/3785668/4512523/828326de-4b41-11e4-97e8-defbc0366401.png)<br><br>
 
 
 b] Resources:
 
 Under src/test/resources we need to create a basic structure for storing configuration properties for test execution.<br>
-![reources](https://cloud.githubusercontent.com/assets/3785668/4515030/bc7a334e-4ba2-11e4-9a37-92cc86272ca6.png)
+![reources](https://cloud.githubusercontent.com/assets/3785668/4515030/bc7a334e-4ba2-11e4-9a37-92cc86272ca6.png)<br><br>
 
 In demoTest.properties we can store all the variables we want to driver our tests (We can use csv instead if we want)<br>
 
@@ -76,7 +76,7 @@ In demoTest.properties we can store all the variables we want to driver our test
 
 The folder XMLSuites contains the xml files with all the tests we want to run. So now we will present the parameters and their purpose:<br>
 
-![suitexml](https://cloud.githubusercontent.com/assets/3785668/4515043/e58321aa-4ba3-11e4-9ef1-1cd19d148b9e.png)<br><br><br>
+![suitexml](https://cloud.githubusercontent.com/assets/3785668/4515043/e58321aa-4ba3-11e4-9ef1-1cd19d148b9e.png)<br><br>
 
 * **parameter name="hostURL"**: Is the target host url of the web app under test. It can be defined on \<suite\> tag level - \<test\> tag level or even \<class\> tag level.
 
@@ -86,7 +86,7 @@ The folder XMLSuites contains the xml files with all the tests we want to run. S
 
 * **parameter name="profileDriver"**: Is the custom profile that defines the type of Driver to use. Here we have possible values in the table below:
 
-![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)
+![profiledriver](https://cloud.githubusercontent.com/assets/3785668/4515075/6e5a1572-4ba6-11e4-9bd4-42b533be0ffa.png)<br><br>
 
 * **parameter name="browserType"**: Is the browser type for tests run against selenium grid which can take values:<br>
 **"chrome","firefox","ie","phantomJs"**
@@ -96,7 +96,7 @@ Right-Click to xml and press Run as... In the window got Arguments tab and in VM
 `-javaagent:${MavenRepo}/org/springframework/spring-agent/2.5.6/spring-agent-2.5.6.jar`<br>
 `-noverify `<br>
 
-![](https://cloud.githubusercontent.com/assets/3785668/4542313/66ef2288-4e20-11e4-92e1-8fec1970400d.png)
+![](https://cloud.githubusercontent.com/assets/3785668/4542313/66ef2288-4e20-11e4-92e1-8fec1970400d.png)<br><br>
 
 ### Listeners section
 
@@ -118,7 +118,7 @@ They are stored under src/main/java. This classes extends an Abstract class that
 
 Returns objects using factory pattern for choosing Controller(WebDriver-WebDriverBacked) and ActionsBuilder interfaces. 
 
-![controllers](https://cloud.githubusercontent.com/assets/3785668/4560383/9c01e206-4ef4-11e4-97cd-14c52fe0e728.png)
+![controllers](https://cloud.githubusercontent.com/assets/3785668/4560383/9c01e206-4ef4-11e4-97cd-14c52fe0e728.png)<br><br>
 
 **Page Object**
 
@@ -126,7 +126,7 @@ Here we will create a page object for example GitHubPage:
 
 First we store any of the elements we want to interact with in enum class. 
 
-![enum](https://cloud.githubusercontent.com/assets/3785668/4560413/dbf240a4-4ef4-11e4-9bc0-d6b6d77131ac.png)
+![enum](https://cloud.githubusercontent.com/assets/3785668/4560413/dbf240a4-4ef4-11e4-9bc0-d6b6d77131ac.png)<br><br>
 
 
 We can implement abstract log method for any locator in order to print a description of locators (more readable) whenever we run the test that uses the specific Object.
@@ -152,7 +152,7 @@ when using annotation-based configuration and classpath scanning with Spring.
 
 In order Spring to instantiate a bean for the PO-PF we need to create META-INF/spring/test-beans.xml under src/test/resources with the following content:
 
-![test-beans](https://cloud.githubusercontent.com/assets/3785668/4641464/b7c44f4a-5437-11e4-99a3-5a0986c49ce2.png)
+![test-beans](https://cloud.githubusercontent.com/assets/3785668/4641464/b7c44f4a-5437-11e4-99a3-5a0986c49ce2.png)<br><br>
 
 _**Test Class example**_:
 
@@ -170,7 +170,7 @@ The property **gitHubsearch** must be stored inside **demoTest.properties**.
 
 _**Complete Example**_
 
-![test](https://cloud.githubusercontent.com/assets/3785668/4641277/ab1c4f5c-5434-11e4-8555-e833868811f2.png)
+![test](https://cloud.githubusercontent.com/assets/3785668/4641277/ab1c4f5c-5434-11e4-8555-e833868811f2.png)<br><br>
 
 <b>ReportNG result for test execution</b>
-![results](https://cloud.githubusercontent.com/assets/3785668/4871445/6f26c484-61b6-11e4-8619-cb842ae16fd8.png)
+![results](https://cloud.githubusercontent.com/assets/3785668/4871445/6f26c484-61b6-11e4-8619-cb842ae16fd8.png)<br><br>
