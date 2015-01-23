@@ -1,4 +1,5 @@
-# _**Welcome to the Seletest wiki!**_
+# _**Welcome to the Seletest wiki!**_ ![hire2](https://cloud.githubusercontent.com/assets/3785668/5871555/2e5c7d4a-a2e8-11e4-8473-519ddd2b2173.png)
+
 
 ![](https://cloud.githubusercontent.com/assets/3785668/4505683/f1dc0bfc-4af8-11e4-9339-feaae7e43934.png)
 
