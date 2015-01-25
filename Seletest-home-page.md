@@ -1,15 +1,5 @@
 # _**Welcome to the Seletest wiki!**_
-<a name="freelancer_Hireme" user_id="4425333" size="small" annotation="none" title="Hire me! on Freelancer.com" href="https://www.freelancer.com/users/4425333.html">![hire2](https://cloud.githubusercontent.com/assets/3785668/5871555/2e5c7d4a-a2e8-11e4-8473-519ddd2b2173.png)</a>
-<script type="text/javascript">
-(function() {
-var po = document.createElement("script");
-po.type = "text/javascript";
-po.async = true;
-po.src = ("https:" == document.location.protocol ? "https" : "http") + "://www.freelancer.com/js/hireme/widget.js";
-var s = document.getElementsByTagName("script")[0];
-s.parentNode.insertBefore(po, s);
-})();
-</script>
+
 
 ![](https://cloud.githubusercontent.com/assets/3785668/4505683/f1dc0bfc-4af8-11e4-9339-feaae7e43934.png)
 
